@@ -112,9 +112,9 @@
     lodash.once "^4.1.1"
 
 "@electric-sql/pglite@^0.6.0":
-  version "0.6.0"
-  resolved "https://registry.yarnpkg.com/@electric-sql/pglite/-/pglite-0.6.0.tgz#0014372188ed1fd654001214039fb10935239066"
-  integrity sha512-g3tAPFjRLEdN1g5FvawTl4ETo9LtmVwBRUJYnH6Erl6mhlKFRGB2mYhPABffIuXMYxki64mX0Al8U4UFUhuYDQ==
+  version "0.6.1"
+  resolved "https://registry.yarnpkg.com/@electric-sql/pglite/-/pglite-0.6.1.tgz#942a71279bfe5a03d45e47b224696b8a1cc44801"
+  integrity sha512-vdKk6mgzw8uqouCyPa20eNhPafF1OI5LXTvdWBj2plJhDHT2j5ohDdVdZUClJrWwU5MZZB018z68qZec/JmjRw==
 
 "@esbuild/aix-ppc64@0.25.12":
   version "0.25.12"
