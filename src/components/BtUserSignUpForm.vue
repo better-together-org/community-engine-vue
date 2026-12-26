@@ -56,6 +56,30 @@
         />
       </BFormGroup>
     </fieldset>
+    <fieldset>
+      <legend>{{ t('bt.auth.agreements.heading') }}</legend>
+      <div
+        v-for="agreement in agreements"
+        :key="agreement.key"
+        class="mb-3"
+      >
+        <BFormCheckbox
+          :id="`sign-up-${agreement.slug}`"
+          v-model="accepted[agreement.key]"
+          :name="`${agreement.key}_agreement`"
+          required
+        >
+          {{ t('bt.auth.agreements.accept', { name: t(`bt.auth.agreements.names.${agreement.key}`) }) }}
+        </BFormCheckbox>
+        <a
+          :href="agreementUrl(agreement.slug)"
+          target="_blank"
+          rel="noopener"
+        >
+          {{ t('bt.auth.agreements.read', { name: t(`bt.auth.agreements.names.${agreement.key}`) }) }}
+        </a>
+      </div>
+    </fieldset>
     <BButton
       type="submit"
       variant="primary"
@@ -71,11 +95,11 @@
 import { reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
-import { BForm, BFormGroup, BFormInput, BFormTextarea, BFormText, BButton } from 'bootstrap-vue-next'
+import { BForm, BFormGroup, BFormInput, BFormTextarea, BFormText, BFormCheckbox, BButton } from 'bootstrap-vue-next'
 import { useAuthStore } from '../stores/auth'
 import { useToaster } from '../composables/useToaster'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 const authStore = useAuthStore()
 const router = useRouter()
@@ -84,10 +108,31 @@ const loading = ref(false)
 
 const form = reactive({ user: { email: '', password: '', person_attributes: { name: '', description: '' } } })
 
+// CE has no API listing a platform's required agreements, so these are its three registration defaults.
+const agreements = [
+  { key: 'privacy_policy', slug: 'privacy-policy' },
+  { key: 'terms_of_service', slug: 'terms-of-service' },
+  { key: 'code_of_conduct', slug: 'code-of-conduct' },
+]
+const accepted = reactive(Object.fromEntries(agreements.map(({ key }) => [key, false])))
+
+// CE's public agreement pages put the locale ahead of any route scope (such as /bt) in the API URI.
+function agreementUrl(slug) {
+  const api = new URL(import.meta.env.VITE_BETTER_TOGETHER_API_URI || '/', window.location.origin)
+  return `${api.origin}/${locale.value}${api.pathname.replace(/\/$/, '')}/agreements/${slug}`
+}
+
+// CE wants each acceptance beside `user`, and only for boxes the person ticked.
+function acceptances() {
+  return Object.fromEntries(
+    agreements.filter(({ key }) => accepted[key]).map(({ key }) => [`${key}_agreement`, '1']),
+  )
+}
+
 async function handleSubmit() {
   loading.value = true
   try {
-    await authStore.signUp(form.user)
+    await authStore.signUp({ ...form, ...acceptances() })
     await router.push('/users/sign-in')
     toast('Please check your email to confirm your account.', 'success')
   } catch (err) {

@@ -1,6 +1,6 @@
 <template>
   <div id="app">
-    <BToastOrchestrator />
+    <BOrchestrator />
     <SyncStatusBar />
     <BtHeader />
     <OfflineBanner />
@@ -10,7 +10,7 @@
 
 <script setup>
 import { onMounted } from 'vue'
-import { BToastOrchestrator } from 'bootstrap-vue-next'
+import { BOrchestrator } from 'bootstrap-vue-next'
 import { useMenuStore } from './stores/menus'
 import { useSyncStore } from './stores/sync'
 import BtHeader from './components/BtHeader.vue'

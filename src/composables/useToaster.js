@@ -1,18 +1,16 @@
-import { useToastController } from 'bootstrap-vue-next'
+import { useToast } from 'bootstrap-vue-next'
 
 export function useToaster() {
-  const { show } = useToastController()
+  const { create } = useToast()
 
   function toast(msg, type = null, opts = {}) {
-    show({
-      props: {
-        body: msg,
-        variant: type,
-        solid: true,
-        value: opts.autoHideDelay || 2000,
-        title: opts.title,
-        pos: 'top-end',
-      },
+    create({
+      body: msg,
+      variant: type,
+      solid: true,
+      modelValue: opts.autoHideDelay || 2000,
+      title: opts.title,
+      position: 'top-end',
     })
   }
 
