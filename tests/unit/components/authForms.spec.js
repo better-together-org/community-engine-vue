@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest'
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { mount, flushPromises, enableAutoUnmount } from '@vue/test-utils'
 import { defineComponent, h } from 'vue'
 import { createPinia, setActivePinia } from 'pinia'
@@ -37,6 +37,7 @@ describe('auth forms', () => {
 
   afterEach(() => {
     capture.restore()
+    vi.unstubAllEnvs()
     document.body.innerHTML = ''
   })
 
@@ -94,6 +95,7 @@ describe('auth forms', () => {
   })
 
   it('sign-up agreements start unticked, required, labelled and linked', () => {
+    vi.stubEnv('VITE_BETTER_TOGETHER_API_URI', 'https://ce.example.test/bt')
     const wrapper = mountInApp(BtUserSignUpForm)
     for (const id of agreementIds) {
       const box = wrapper.find(`#${id}`)
@@ -101,9 +103,8 @@ describe('auth forms', () => {
       expect(box.element.required).toBe(true)
       expect(wrapper.find(`label[for="${id}"]`).text()).toContain('I accept the')
     }
-    const origin = new URL(base).origin
     expect(wrapper.findAll('a').map((a) => a.attributes('href'))).toEqual(
-      ['privacy-policy', 'terms-of-service', 'code-of-conduct'].map((slug) => `${origin}/en/agreements/${slug}`),
+      ['privacy-policy', 'terms-of-service', 'code-of-conduct'].map((slug) => `https://ce.example.test/en/bt/agreements/${slug}`),
     )
   })
 
