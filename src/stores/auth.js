@@ -51,7 +51,8 @@ export const useAuthStore = defineStore('btAuth', () => {
 
   async function signOut() {
     try {
-      const { data } = await BtApiAuth.delete('sign-out')
+      // BtApiAuth copied axios.defaults when it was created, so it never sees the token set at sign-in.
+      const { data } = await BtApiAuth.delete('sign-out', { headers: { Authorization: token.value } })
       return data
     } catch (err) {
       status.value = 'error'
@@ -76,19 +77,14 @@ export const useAuthStore = defineStore('btAuth', () => {
     console.warn('[btAuth] refreshTokenIfNeeded: refresh endpoint not yet implemented')
   }
 
+  // CE reads auth fields under `user` and builds the emailed links itself, so send params as given.
   async function signUp(params) {
-    const { data } = await BtApiAuth.post('sign-up', {
-      ...params,
-      confirmation_url: `${window.location.origin}/users/confirmation`,
-    })
+    const { data } = await BtApiAuth.post('sign-up', params)
     return data
   }
 
   async function resendConfirmation(params) {
-    const { data } = await BtApiAuth.post('confirmation', {
-      ...params,
-      confirmation_url: `${window.location.origin}/users/confirmation`,
-    })
+    const { data } = await BtApiAuth.post('confirmation', params)
     return data
   }
 
@@ -98,10 +94,7 @@ export const useAuthStore = defineStore('btAuth', () => {
   }
 
   async function resetPassword(params) {
-    const { data } = await BtApiAuth.post('password', {
-      ...params,
-      new_password_url: `${window.location.origin}/users/password/new`,
-    })
+    const { data } = await BtApiAuth.post('password', params)
     return data
   }
 

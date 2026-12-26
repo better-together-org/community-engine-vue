@@ -40,7 +40,7 @@ const email = ref('')
 async function handleSubmit() {
   loading.value = true
   try {
-    await authStore.resetPassword({ email: email.value })
+    await authStore.resetPassword({ user: { email: email.value } })
     toast('Password reset email sent. Please check your inbox.', 'success')
     email.value = ''
   } catch (err) {

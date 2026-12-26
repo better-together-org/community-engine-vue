@@ -39,6 +39,16 @@
       "status_bar_offline": "Sin conexión"
     },
     "auth": {
+      "agreements": {
+        "heading": "Acuerdos",
+        "accept": "Acepto el documento «{name}».",
+        "read": "Leer el documento «{name}» (se abre en una pestaña nueva)",
+        "names": {
+          "privacy_policy": "Política de privacidad",
+          "terms_of_service": "Términos del servicio",
+          "code_of_conduct": "Código de conducta"
+        }
+      },
       "sign_in": "Iniciar sesión",
       "sign_out": "Cerrar sesión",
       "sign_up": "Registrarse",

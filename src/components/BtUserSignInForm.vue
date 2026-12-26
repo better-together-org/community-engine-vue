@@ -55,7 +55,7 @@ const form = reactive({ user: { email: '', password: '' } })
 async function handleSubmit() {
   loading.value = true
   try {
-    await authStore.signIn(form.user)
+    await authStore.signIn({ user: { ...form.user } })
     await router.push('/me')
     toast('Welcome back!', 'success')
   } catch (err) {

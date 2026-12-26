@@ -34,6 +34,16 @@
       "status_bar_offline": "Hors ligne"
     },
     "auth": {
+      "agreements": {
+        "heading": "Ententes",
+        "accept": "J'accepte le document « {name} ».",
+        "read": "Lire le document « {name} » (ouvre un nouvel onglet)",
+        "names": {
+          "privacy_policy": "Politique de confidentialité",
+          "terms_of_service": "Conditions d'utilisation",
+          "code_of_conduct": "Code de conduite"
+        }
+      },
       "sign_in": "Connexion",
       "sign_out": "Déconnexion",
       "sign_up": "Inscription",
