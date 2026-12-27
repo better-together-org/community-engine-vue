@@ -116,10 +116,16 @@ const agreements = [
 ]
 const accepted = reactive(Object.fromEntries(agreements.map(({ key }) => [key, false])))
 
+// CE routes accept its own locales only, so fr-CA becomes fr and anything else en.
+function ceLocale() {
+  const language = locale.value.split('-')[0]
+  return ['en', 'es', 'fr', 'uk'].includes(language) ? language : 'en'
+}
+
 // CE's public agreement pages put the locale ahead of any route scope (such as /bt) in the API URI.
 function agreementUrl(slug) {
   const api = new URL(import.meta.env.VITE_BETTER_TOGETHER_API_URI || '/', window.location.origin)
-  return `${api.origin}/${locale.value}${api.pathname.replace(/\/$/, '')}/agreements/${slug}`
+  return `${api.origin}/${ceLocale()}${api.pathname.replace(/\/$/, '')}/agreements/${slug}`
 }
 
 // CE wants each acceptance beside `user`, and only for boxes the person ticked.
@@ -136,7 +142,8 @@ async function handleSubmit() {
     await router.push('/users/sign-in')
     toast('Please check your email to confirm your account.', 'success')
   } catch (err) {
-    const msg = err?.response?.data?.error || 'Sign up failed. Please try again.'
+    const data = err?.response?.data
+    const msg = data?.errors?.join(' ') || data?.error || 'Sign up failed. Please try again.'
     toast(msg, 'danger')
   } finally {
     loading.value = false

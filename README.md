@@ -52,6 +52,14 @@ export default new Vuex.Store({
 })
 ```
 
+## Requirements for the auth forms
+
+- Mount `<BApp>` or `<BOrchestrator />` and install `createBootstrap()` from `bootstrap-vue-next`; the forms report
+  success and errors as toasts and cannot show them without it.
+- `BtUserSignUpForm` asks for CE's three default registration agreements (privacy policy, terms of service, code of
+  conduct). A platform that requires another one refuses sign-up.
+- The form has no invitation code field, so it cannot be used on invitation-only platforms.
+
 ## Environment Variables
 
 | Variable | Default | Description |

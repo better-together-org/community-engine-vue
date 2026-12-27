@@ -11,6 +11,7 @@ import BtUserNewPasswordForm from '@/components/BtUserNewPasswordForm.vue'
 import BtUserResendConfirmationForm from '@/components/BtUserResendConfirmationForm.vue'
 import UserResendConfirmation from '@/pages/UserResendConfirmation.vue'
 import { captureAuthRequests } from '../support/captureAuthRequests'
+import BtApiAuth from '@/endpoints/BtApiAuth'
 
 const base = `${import.meta.env.VITE_BETTER_TOGETHER_API_URI}/api/auth`
 
@@ -106,6 +107,18 @@ describe('auth forms', () => {
     expect(wrapper.findAll('a').map((a) => a.attributes('href'))).toEqual(
       ['privacy-policy', 'terms-of-service', 'code-of-conduct'].map((slug) => `https://ce.example.test/en/bt/agreements/${slug}`),
     )
+  })
+
+  it('sign-up shows every error CE returns', async () => {
+    const restore = BtApiAuth.defaults.adapter
+    BtApiAuth.defaults.adapter = async (config) => {
+      throw Object.assign(new Error('422'), { config, response: { data: { errors: ['Email is taken', 'Name is blank'] } } })
+    }
+    const wrapper = mountInApp(BtUserSignUpForm)
+    await wrapper.find('form').trigger('submit')
+    await flushPromises()
+    expect(document.body.textContent).toContain('Email is taken Name is blank')
+    BtApiAuth.defaults.adapter = restore
   })
 
   it('password reset request', async () => {
