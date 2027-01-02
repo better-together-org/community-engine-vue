@@ -34,6 +34,16 @@
       "status_bar_offline": "Hors ligne"
     },
     "auth": {
+      "agreements": {
+        "heading": "Ententes",
+        "accept": "J'accepte le document « {name} ».",
+        "read": "Lire le document « {name} » (ouvre un nouvel onglet)",
+        "names": {
+          "privacy_policy": "Politique de confidentialité",
+          "terms_of_service": "Conditions d'utilisation",
+          "code_of_conduct": "Code de conduite"
+        }
+      },
       "sign_in": "Connexion",
       "sign_out": "Déconnexion",
       "sign_up": "Inscription",
@@ -50,20 +60,47 @@
         "invalid_credentials": "Courriel ou mot de passe invalide.",
         "confirmation_mismatch": "La confirmation du mot de passe ne correspond pas.",
         "network": "Impossible de se connecter au serveur. Réessaie."
-      }
+      },
+      "login_info": "Informations de connexion",
+      "personal_info": "Informations personnelles",
+      "password_hint": "12 caractères minimum.",
+      "change_password": "Changer le mot de passe",
+      "send_reset_email": "Envoyer le courriel de réinitialisation",
+      "send_confirmation_email": "Envoyer le courriel de confirmation",
+      "heading_sign_in": "Connexion",
+      "heading_sign_up": "Inscription",
+      "heading_password_new": "Créer un nouveau mot de passe",
+      "heading_password_reset": "Réinitialise ton mot de passe",
+      "heading_resend_confirmation": "Renvoyer le courriel de confirmation",
+      "prompt_sign_up": "Pas encore de compte ? Inscris-toi !",
+      "prompt_sign_in": "Tu as déjà un compte ? Connecte-toi !",
+      "prompt_forgot_password": "Mot de passe oublié ? Réinitialise-le !",
+      "prompt_resend": "Courriel de confirmation non reçu ? Renvoie-le !",
+      "prompt_resend_full": "Tu n'as pas reçu le courriel de confirmation de ton compte ? Renvoie-le !",
+      "prompt_remembered_password": "Tu te souviens de ton mot de passe ? Connecte-toi !",
+      "prompt_confirmed": "Compte déjà confirmé ? Connecte-toi !"
     },
     "navigation": {
       "home": "Accueil",
       "communities": "Communautés",
       "profile": "Profil",
-      "settings": "Paramètres"
+      "settings": "Paramètres",
+      "me": "Moi",
+      "posts": "Publications",
+      "events": "Événements",
+      "members": "Membres",
+      "conversations": "Conversations",
+      "about": "À propos"
     },
     "errors": {
       "not_found": "Introuvable.",
       "load_failed": "Chargement échoué. Réessaie.",
       "save_failed": "Enregistrement échoué. Réessaie.",
       "network": "Erreur réseau. Vérifie ta connexion.",
-      "unexpected": "Une erreur inattendue s'est produite."
+      "unexpected": "Une erreur inattendue s'est produite.",
+      "not_found_heading": "Ce n'est pas la page que tu cherches",
+      "not_found_message": "L'adresse que tu as saisie ne correspond à aucune page de notre site. La page a peut-être changé d'adresse. Réessaie.",
+      "visit_home": "Aller à la page d'accueil"
     },
     "communities": {
       "list_empty": "Aucune communauté trouvée.",
@@ -71,7 +108,12 @@
       "view": "Voir la communauté",
       "create": "Créer une communauté",
       "edit": "Modifier la communauté",
-      "members_count": "0 membre | 1 membre | {count} membres"
+      "members_count": "0 membre | 1 membre | {count} membres",
+      "name_label": "Nom",
+      "description_label": "Description",
+      "not_found": "Communauté introuvable.",
+      "new": "Nouvelle communauté",
+      "save": "Enregistrer la communauté"
     },
     "posts": {
       "list_empty": "Aucune publication pour l'instant.",
@@ -81,7 +123,9 @@
       "saving": "Enregistrement…",
       "title_label": "Titre",
       "content_label": "Contenu",
-      "privacy_label": "Confidentialité"
+      "privacy_label": "Confidentialité",
+      "create": "Nouvelle publication",
+      "recent": "Publications récentes"
     },
     "events": {
       "list_empty": "Aucun événement à venir.",
@@ -91,14 +135,19 @@
       "name_label": "Nom de l'événement",
       "description_label": "Description",
       "starts_at_label": "Commence à",
-      "ends_at_label": "Se termine à"
+      "ends_at_label": "Se termine à",
+      "create": "Nouvel événement",
+      "upcoming": "Événements à venir",
+      "not_found": "Événement introuvable."
     },
     "conversations": {
       "list_empty": "Aucune conversation pour l'instant.",
       "loading": "Chargement des conversations…",
       "open": "Ouvrir",
       "no_subject": "Sans objet",
-      "participants": "0 participant | 1 participant | {count} participants"
+      "participants": "0 participant | 1 participant | {count} participants",
+      "not_found": "Conversation introuvable.",
+      "coming_soon": "Les conversations arrivent à la phase 5."
     },
     "messages": {
       "list_empty": "Aucun message pour l'instant. Commence la conversation!",
@@ -129,7 +178,8 @@
       "list_empty": "Aucune page pour l'instant.",
       "loading": "Chargement…",
       "not_found": "Page introuvable.",
-      "read": "Lire"
+      "read": "Lire",
+      "heading": "Pages"
     },
     "person": {
       "members_empty": "Aucun membre trouvé.",
@@ -137,7 +187,13 @@
       "profile": "Profil",
       "unknown": "Inconnu",
       "block": "Bloquer",
-      "unblock": "Débloquer"
+      "unblock": "Débloquer",
+      "name_label": "Nom",
+      "description_label": "Description",
+      "fill_profile": "Remplis ton profil",
+      "my_profile": "Mon profil",
+      "fill_profile_details": "Remplis les détails de ton profil",
+      "unsaved_changes": "modifié"
     },
     "roles": {
       "title": "Gestionnaire de rôles",
@@ -204,7 +260,8 @@
           "open": "Disponible",
           "fulfilled": "Accomplie",
           "withdrawn": "Retirée"
-        }
+        },
+        "seeking": "Recherche :"
       },
       "agreements": {
         "list_empty": "Aucune entente pour l'instant.",
@@ -218,6 +275,11 @@
         },
         "credits_display": "0 crédit de temps | 1 crédit de temps | {count} crédits de temps"
       }
+    },
+    "app": {
+      "name": "Better Together",
+      "home_heading": "Connecte-toi avec tes communautés",
+      "home_tagline": "La plateforme Community Engine te permet d'entrer en relation avec les autres comme jamais auparavant"
     }
   }
 }

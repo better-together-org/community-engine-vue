@@ -39,6 +39,16 @@
       "status_bar_offline": "Офлайн"
     },
     "auth": {
+      "agreements": {
+        "heading": "Угоди",
+        "accept": "Я приймаю документ «{name}».",
+        "read": "Прочитати документ «{name}» (відкриється в новій вкладці)",
+        "names": {
+          "privacy_policy": "Політика конфіденційності",
+          "terms_of_service": "Умови використання",
+          "code_of_conduct": "Кодекс поведінки"
+        }
+      },
       "sign_in": "Увійти",
       "sign_out": "Вийти",
       "sign_up": "Зареєструватися",
